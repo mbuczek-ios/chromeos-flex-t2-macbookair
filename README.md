@@ -8,6 +8,11 @@ rootfs overlay with the fixes needed on this machine.
 Tested on: MacBookAir8,1 (i5-8210Y, BCM4355 "hawaii" Wi-Fi, BCM2E7C UART Bluetooth), ChromeOS Flex
 **16868.39.0 (R158), kernel 6.12.100-01499-gc4171a445c06**. Booted from USB and installed to the internal SSD.
 
+> **Disclaimer:** this is a personal hobby project, tested on a single machine (MacBookAir8,1). It comes with
+> no warranty and no support. Other T2 models may need different firmware or fixes. Writing images and
+> installing to the internal disk erases data, so back up first. ChromeOS Flex is a Google product and Apple
+> firmware belongs to Apple; neither is included or endorsed here.
+
 ## What works
 | | |
 |---|---|
@@ -85,9 +90,10 @@ From the running USB system (root shell: Ctrl+Alt+T, `shell`, `sudo -i`):
 - The image builder also disables update-engine and (optionally) enables rounded windows.
 
 ## Performance options
-`make_image.sh` adds `mitigations=off` (about 4x faster syscalls on this Kaby Lake; less protection against
-Spectre-class attacks from web pages) and `i915.enable_guc=2` (HuC, HW video decode). Use `PERF=0` to keep
-mitigations on.
+By default the image keeps the kernel's CPU vulnerability mitigations on. `PERF=1` adds `mitigations=off`,
+which makes syscalls about 4x faster on this Kaby Lake CPU but removes protection against Spectre-class
+attacks from web pages. Use it only if you accept that trade-off. `i915.enable_guc=2` (HuC, HW video decode)
+is always on.
 
 ## Limitations / gotchas
 - **Wake from suspend: power button only.** s2idle on this Mac has no LPS0, so lid/EC events don't wake it, and the
@@ -102,6 +108,7 @@ mitigations on.
   or reboot loses them. Repair the stick offline (`tools/usb_dump.sh` -> fix in the container -> `tools/usb_writeback.py`).
 - Editing rootfs files with `sed -i` drops their SELinux label. Write in place or `chcon` afterwards.
 
-## Credits
+## Credits and licence
 t2linux project (t2bce, applesmc, bcm5974, brcmfmac patches), Asahi Linux (Apple firmware tooling),
-ChromiumOS kernel. Kernel patches are GPL-2.0, like the kernel.
+ChromiumOS kernel. The kernel patches in `kernel/patches/` stay under **GPL-2.0** (like the kernel).
+Everything else (scripts, overlay files, docs) is **MIT**, see `LICENSE`.

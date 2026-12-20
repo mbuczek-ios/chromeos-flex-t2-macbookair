@@ -6,10 +6,10 @@
 #     -v <kernel output dir with vmlinuz-t2 + mods.tar>:/kernel:ro \
 #     -v <dir with Apple brcmfmac4355c1-pcie.apple,hawaii* files>:/fw:ro \
 #     -v <output dir>:/out flex-t2-build bash /repo/image/make_image.sh
-# Options (env): PERF=0 keeps CPU vulnerability mitigations on; ROUNDED=0 skips the rounded-windows Chrome flag.
+# Options (env): PERF=1 adds mitigations=off (faster, less secure); ROUNDED=0 skips the rounded-windows Chrome flag.
 # No remote access (SSH) is added to the image.
 set -euo pipefail
-PERF=${PERF:-1}; ROUNDED=${ROUNDED:-1}
+PERF=${PERF:-0}; ROUNDED=${ROUNDED:-1}
 say(){ echo "### $*"; }
 need(){ command -v "$1" >/dev/null || MISSING="$MISSING $2"; }
 MISSING=""; need sfdisk fdisk; need zstd zstd; need setfattr attr; need curl curl; need dpkg-deb dpkg
