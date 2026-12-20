@@ -1,0 +1,11 @@
+# binaries and images are never committed (Google / Apple licences, size)
+*.img
+*.img.zst
+*.bin
+*.bin.zst
+*.zst
+*.tar
+*.efi
+vmlinuz*
+usbfix/
+out/

@@ -1,0 +1,3 @@
+# MacBookAir8,1 Wi-Fi BCM4355 (14e4:43dc). Flex blacklists brcmfmac and only selects it for known IDs
+# in 85-broadcom-wifi.rules; 43dc is not one of them.
+ACTION=="add", ENV{MODALIAS}=="pci:v000014E4d000043DCsv*sd*bc*sc*i*", ENV{BCM_DRIVER}="brcmfmac"

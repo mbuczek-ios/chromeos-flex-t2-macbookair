@@ -1,0 +1,2 @@
+# Switch the CPU energy/performance preference when the charger is plugged/unplugged
+SUBSYSTEM=="power_supply", KERNEL=="ADP1", ACTION=="change", RUN+="/usr/sbin/t2-epp"

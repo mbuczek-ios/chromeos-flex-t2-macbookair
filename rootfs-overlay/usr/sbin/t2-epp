@@ -1,0 +1,6 @@
+#!/bin/sh
+# CPU energy/performance preference: performance on AC, balance_performance on battery.
+p=balance_performance
+[ "$(cat /sys/class/power_supply/ADP1/online 2>/dev/null)" = 1 ] && p=performance
+for f in /sys/devices/system/cpu/cpu*/cpufreq/energy_performance_preference; do echo $p > $f; done
+logger -t t2-epp "EPP=$p"

@@ -1,0 +1,6 @@
+# MacBookAir8,1 T2 trackpad (bcm5974) reports no axis resolution, so ChromeOS gestures cannot
+# measure finger distances (3/4-finger swipes fail). ~130x81 mm pad: X 12992 units, Y 7855 units.
+ACTION=="remove", GOTO="bcm5974_res_end"
+KERNEL!="event*", GOTO="bcm5974_res_end"
+ATTRS{name}=="bcm5974", ENV{EVDEV_ABS_00}="::100", ENV{EVDEV_ABS_01}="::97", ENV{EVDEV_ABS_35}="::100", ENV{EVDEV_ABS_36}="::97", RUN{builtin}+="keyboard"
+LABEL="bcm5974_res_end"

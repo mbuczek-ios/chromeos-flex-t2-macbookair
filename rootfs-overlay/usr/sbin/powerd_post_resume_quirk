@@ -1,0 +1,17 @@
+#!/bin/sh
+# MacBookAir8,1 (T2): after s2idle resume the panel backlight stays off although acpi_video0 reports the old
+# level (rewriting the same value is a no-op). Nudge it to another level and back.
+# powerd_suspend runs /usr/sbin/powerd_post_resume_quirk after every resume if it exists.
+(
+  B=/sys/class/backlight/acpi_video0
+  for d in 0.2 0.8 2; do
+    sleep $d
+    v=$(cat $B/brightness); m=$(cat $B/max_brightness)
+    [ "$v" -gt 0 ] || continue
+    if [ "$v" -lt "$m" ]; then echo $((v + 1)) > $B/brightness; else echo $((v - 1)) > $B/brightness; fi
+    sleep 0.3
+    echo "$v" > $B/brightness
+  done
+  logger -t t2-resume-quirk "backlight nudged after resume (level $v)"
+) </dev/null >/dev/null 2>&1 &
+exit 0
